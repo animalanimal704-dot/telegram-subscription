@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy Subscription</title>
+
+<style>
+body{
+  font-family:Arial;
+  background:#f2f2f2;
+  padding:20px;
+  text-align:center;
+}
+.box{
+  background:#fff;
+  max-width:400px;
+  margin:auto;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+select,button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  font-size:16px;
+}
+.pay{background:#28a745;color:#fff;border:none;}
+.join{background:#0088cc;color:#fff;border:none;display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Plan Select Kare</h2>
+
+<select id="plan">
+<option value="">Choose Plan</option>
+<option>₹199 – 1 Month</option>
+<option>₹399 – 3 Month</option>
+</select>
+
+<button class="pay" onclick="payNow()">Pay Now</button>
+
+<hr>
+
+<p>Payment ho gaya?</p>
+
+<button class="join" id="joinBtn" onclick="joinTelegram()">Join Telegram Channel</button>
+
+</div>
+
+<script>
+
+// ✅ AAPKA UPI PG LINK
+var paymentLink = "https://upipg.cit.org.in/en/pay/ZpLW4Q2WOfn27pv3QmK9";
+
+// ✅ AAPKA TELEGRAM LINK
+var telegramLink = "https://t.me/+F5u4puZo3axkYWVl";
+
+function payNow(){
+  var plan = document.getElementById("plan").value;
+  if(plan==""){
+    alert("Please plan select kare");
+    return;
+  }
+
+  window.location.href = paymentLink;
+
+  setTimeout(function(){
+    document.getElementById("joinBtn").style.display="block";
+  },4000);
+}
+
+function joinTelegram(){
+  window.location.href = telegramLink;
+}
+
+</script>
+
+</body>
+</html>
